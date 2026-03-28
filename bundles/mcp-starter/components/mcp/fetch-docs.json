@@ -1,0 +1,10 @@
+{
+  "command": "npx",
+  "args": [
+    "-y",
+    "@modelcontextprotocol/server-fetch"
+  ],
+  "env": {
+    "MCP_FETCH_TIMEOUT_MS": "15000"
+  }
+}

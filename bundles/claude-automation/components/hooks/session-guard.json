@@ -1,0 +1,16 @@
+{
+  "hooks": {
+    "preToolUse": [
+      {
+        "type": "command",
+        "command": "echo '[session-guard] Double-check scope before destructive actions.'"
+      }
+    ],
+    "postToolUse": [
+      {
+        "type": "command",
+        "command": "echo '[session-guard] Record verification results before finishing.'"
+      }
+    ]
+  }
+}

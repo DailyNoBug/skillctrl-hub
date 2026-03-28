@@ -1,0 +1,47 @@
+api_version: skillctrl.dev/v1
+kind: Bundle
+id: repo-review
+name: Repo Review
+version: 0.2.0
+description: Bundle for reviewing repository changes, quality risks, and merge readiness
+authors:
+  - name: DailyNoBug
+tags:
+  - review
+  - git
+  - quality
+targets:
+  - claude-code
+  - codex
+components:
+  - kind: skill
+    id: review-pr
+    path: components/skills/review-pr/SKILL.md
+    display_name: Review PR
+    description: Review code changes with emphasis on correctness and regression risk
+
+  - kind: command
+    id: review-pr-command
+    path: components/commands/review-pr.md
+    display_name: Review PR Command
+    description: Slash-command style review prompt for focused PR analysis
+
+  - kind: rule
+    id: review-policy
+    path: components/rules/review-policy.md
+    display_name: Review Policy
+    description: Rules for prioritizing bugs, regressions, and missing coverage
+
+  - kind: resource
+    id: review-checklist
+    path: components/resources/review-checklist.md
+    display_name: Review Checklist
+    description: Checklist for code review completeness
+compat:
+  claude-code:
+    install_mode: native-skill
+  codex:
+    install_mode: native-skill
+provenance:
+  type: authored
+  repository: local:///Users/scl/myrepo/skillctrl-hub

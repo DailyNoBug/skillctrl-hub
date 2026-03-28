@@ -1,0 +1,41 @@
+api_version: skillctrl.dev/v1
+kind: Bundle
+id: mcp-starter
+name: MCP Starter
+version: 0.1.0
+description: Sample MCP bundle for testing config-driven installation in Claude Code and Codex
+authors:
+  - name: DailyNoBug
+tags:
+  - mcp
+  - tools
+  - integration
+targets:
+  - claude-code
+  - codex
+components:
+  - kind: mcp-server
+    id: filesystem-tools
+    path: components/mcp/filesystem-tools.json
+    display_name: Filesystem Tools
+    description: Sample filesystem-oriented MCP server configuration
+
+  - kind: mcp-server
+    id: fetch-docs
+    path: components/mcp/fetch-docs.json
+    display_name: Fetch Docs
+    description: Sample HTTP fetch MCP server configuration
+
+  - kind: resource
+    id: mcp-usage
+    path: components/resources/mcp-usage.md
+    display_name: MCP Usage Notes
+    description: Notes on when to enable local MCP servers
+compat:
+  claude-code:
+    install_mode: native-skill
+  codex:
+    install_mode: native-skill
+provenance:
+  type: authored
+  repository: local:///Users/scl/myrepo/skillctrl-hub

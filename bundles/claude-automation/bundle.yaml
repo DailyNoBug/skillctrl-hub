@@ -1,0 +1,44 @@
+api_version: skillctrl.dev/v1
+kind: Bundle
+id: claude-automation
+name: Claude Automation
+version: 0.1.0
+description: Claude-focused automation bundle covering incident response and session guardrails
+authors:
+  - name: DailyNoBug
+tags:
+  - claude
+  - automation
+  - incident
+targets:
+  - claude-code
+components:
+  - kind: skill
+    id: incident-triage
+    path: components/skills/incident-triage/SKILL.md
+    display_name: Incident Triage
+    description: Skill for quickly stabilizing and triaging production issues
+
+  - kind: hook
+    id: session-guard
+    path: components/hooks/session-guard.json
+    display_name: Session Guard
+    description: Sample hook config for reminding operators to validate risky actions
+
+  - kind: agent
+    id: repo-analyst
+    path: components/agents/repo-analyst
+    display_name: Repo Analyst
+    description: Agent prompt pack for understanding repository state before making changes
+
+  - kind: resource
+    id: incident-runbook
+    path: components/resources/incident-runbook.md
+    display_name: Incident Runbook
+    description: Lightweight incident response runbook
+compat:
+  claude-code:
+    install_mode: native-skill
+provenance:
+  type: authored
+  repository: local:///Users/scl/myrepo/skillctrl-hub

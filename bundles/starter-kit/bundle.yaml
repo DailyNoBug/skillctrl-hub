@@ -1,0 +1,45 @@
+api_version: skillctrl.dev/v1
+kind: Bundle
+id: starter-kit
+name: Starter Kit
+version: 0.1.0
+description: Everyday development starter bundle for testing shared installation flows
+authors:
+  - name: DailyNoBug
+    email: 2790099263@qq.com
+tags:
+  - starter
+  - productivity
+  - baseline
+targets:
+  - claude-code
+  - codex
+  - cursor
+components:
+  - kind: skill
+    id: daily-dev-assistant
+    path: components/skills/daily-dev-assistant/SKILL.md
+    display_name: Daily Dev Assistant
+    description: General coding workflow skill for routine engineering tasks
+
+  - kind: rule
+    id: engineering-baseline
+    path: components/rules/engineering-baseline.md
+    display_name: Engineering Baseline
+    description: Lightweight default engineering rules for shipping safe changes
+
+  - kind: resource
+    id: handoff-template
+    path: components/resources/handoff-template.md
+    display_name: Handoff Template
+    description: Reusable handoff template for change summaries and next steps
+compat:
+  claude-code:
+    install_mode: native-skill
+  codex:
+    install_mode: native-skill
+  cursor:
+    install_mode: rule-first
+provenance:
+  type: authored
+  repository: local:///Users/scl/myrepo/skillctrl-hub

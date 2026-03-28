@@ -1,0 +1,36 @@
+api_version: skillctrl.dev/v1
+kind: Catalog
+name: skillctrl-hub
+description: Local test catalog for validating skillctrl catalog and installation flows
+bundles:
+  - id: starter-kit
+    version: 0.1.0
+    path: bundles/starter-kit
+    summary: Core productivity bundle with a skill, rule, and resource for all endpoints
+    targets:
+      - claude-code
+      - codex
+      - cursor
+
+  - id: repo-review
+    version: 0.2.0
+    path: bundles/repo-review
+    summary: Review-oriented bundle with a command, checklist, and coding review guidance
+    targets:
+      - claude-code
+      - codex
+
+  - id: mcp-starter
+    version: 0.1.0
+    path: bundles/mcp-starter
+    summary: Example MCP server definitions for filesystem and fetch tooling
+    targets:
+      - claude-code
+      - codex
+
+  - id: claude-automation
+    version: 0.1.0
+    path: bundles/claude-automation
+    summary: Claude-specific automation pack with hook, agent, and incident workflows
+    targets:
+      - claude-code
