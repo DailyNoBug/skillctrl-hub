@@ -53,3 +53,7 @@ skillctrl install daily-dev-assistant \
   --project /path/to/project \
   --dry-run
 ```
+
+## Contributing
+
+Contribution instructions are documented in [CONTRIBUTING.md](/Users/scl/myrepo/skillctrl-hub/CONTRIBUTING.md).
