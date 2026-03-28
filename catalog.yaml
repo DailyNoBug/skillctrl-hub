@@ -1,36 +1,153 @@
 api_version: skillctrl.dev/v1
 kind: Catalog
 name: skillctrl-hub
-description: Local test catalog for validating skillctrl catalog and installation flows
-bundles:
-  - id: starter-kit
+description: Root-level component catalog for testing skillctrl source loading and installation
+components:
+  - id: daily-dev-assistant
+    kind: skill
     version: 0.1.0
-    path: bundles/starter-kit
-    summary: Core productivity bundle with a skill, rule, and resource for all endpoints
+    path: skills/daily-dev-assistant/SKILL.md
+    summary: General day-to-day implementation and validation assistant
     targets:
       - claude-code
       - codex
       - cursor
+    display_name: Daily Dev Assistant
+    description: General workflow skill for planning, implementing, and validating routine code changes.
 
-  - id: repo-review
-    version: 0.2.0
-    path: bundles/repo-review
-    summary: Review-oriented bundle with a command, checklist, and coding review guidance
+  - id: review-pr
+    kind: skill
+    version: 0.1.0
+    path: skills/review-pr/SKILL.md
+    summary: Structured pull request review skill with findings-first output
     targets:
       - claude-code
       - codex
+      - cursor
+    display_name: Review PR
+    description: Perform structured pull request reviews with findings first.
 
-  - id: mcp-starter
+  - id: incident-triage
+    kind: skill
     version: 0.1.0
-    path: bundles/mcp-starter
-    summary: Example MCP server definitions for filesystem and fetch tooling
+    path: skills/incident-triage/SKILL.md
+    summary: Incident triage skill focused on evidence collection and safe mitigation
+    targets:
+      - claude-code
+    display_name: Incident Triage
+    description: Triage incidents quickly, capture evidence, and plan the safest next action.
+
+  - id: engineering-baseline
+    kind: rule
+    version: 0.1.0
+    path: rules/engineering-baseline.md
+    summary: Baseline engineering rules for focused, root-cause-oriented changes
     targets:
       - claude-code
       - codex
+      - cursor
+    display_name: Engineering Baseline
+    description: Baseline engineering rules for safe and reviewable code changes.
 
-  - id: claude-automation
+  - id: review-policy
+    kind: rule
     version: 0.1.0
-    path: bundles/claude-automation
-    summary: Claude-specific automation pack with hook, agent, and incident workflows
+    path: rules/review-policy.md
+    summary: Review policy that prioritizes bugs, regressions, and verification gaps
     targets:
       - claude-code
+      - codex
+      - cursor
+    display_name: Review Policy
+    description: Review guidance that keeps correctness and risk above style feedback.
+
+  - id: handoff-template
+    kind: resource
+    version: 0.1.0
+    path: resources/handoff-template.md
+    summary: Lightweight handoff template for implementation summaries and follow-ups
+    targets:
+      - claude-code
+      - codex
+      - cursor
+    display_name: Handoff Template
+
+  - id: review-checklist
+    kind: resource
+    version: 0.1.0
+    path: resources/review-checklist.md
+    summary: Checklist for validating correctness, safety, and rollout concerns during review
+    targets:
+      - claude-code
+      - codex
+      - cursor
+    display_name: Review Checklist
+
+  - id: incident-runbook
+    kind: resource
+    version: 0.1.0
+    path: resources/incident-runbook.md
+    summary: Short runbook for the first ten minutes of incident response
+    targets:
+      - claude-code
+      - codex
+      - cursor
+    display_name: Incident Runbook
+
+  - id: mcp-usage
+    kind: resource
+    version: 0.1.0
+    path: resources/mcp-usage.md
+    summary: Notes for when to enable each sample MCP server
+    targets:
+      - claude-code
+      - codex
+      - cursor
+    display_name: MCP Usage Notes
+
+  - id: filesystem-tools
+    kind: mcp-server
+    version: 0.1.0
+    path: mcps/filesystem-tools.json
+    summary: Sample filesystem MCP server configuration
+    targets:
+      - claude-code
+      - codex
+    display_name: Filesystem Tools
+
+  - id: fetch-docs
+    kind: mcp-server
+    version: 0.1.0
+    path: mcps/fetch-docs.json
+    summary: Sample document-fetch MCP server configuration
+    targets:
+      - claude-code
+      - codex
+    display_name: Fetch Docs
+
+  - id: review-pr-command
+    kind: command
+    version: 0.1.0
+    path: commands/review-pr-command.md
+    summary: Claude command that triggers a blocking-style PR review
+    targets:
+      - claude-code
+    display_name: /review-pr
+
+  - id: session-guard
+    kind: hook
+    version: 0.1.0
+    path: hooks/session-guard.json
+    summary: Claude hook that reminds users about scope and verification
+    targets:
+      - claude-code
+    display_name: Session Guard
+
+  - id: repo-analyst
+    kind: agent
+    version: 0.1.0
+    path: agents/repo-analyst
+    summary: Claude agent directory for repository reconnaissance before edits
+    targets:
+      - claude-code
+    display_name: Repo Analyst
